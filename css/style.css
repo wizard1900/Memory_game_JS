@@ -1,0 +1,298 @@
+html {
+  box-sizing: border-box;
+}
+
+*,
+*:before,
+*:after {
+  box-sizing: inherit;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.container {
+  font-family: Arial, Helvetica, sans-serif;
+  display: flex;
+  flex-direction: column;
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 35px;
+  padding-top: 2px;
+}
+
+h1 {
+  font-size: 38px;
+  margin-bottom: 30px;
+}
+
+.card {
+  width: 100px;
+  height: 100px;
+  border: 1px solid black;
+  border-radius: 6px;
+  font-size: 60px;
+  font-weight: bold;
+  text-align: center;
+  padding-top: 13px;
+  color: black;
+  background-color: #aaaaaa;
+  cursor: pointer;
+  transition: transform 0.6s ease, background-color 0.4s ease, box-shadow 0.25s ease;
+}
+
+.card:hover {
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+  transform: scale(1.03);
+
+}
+
+
+.card--open {
+  font-size: 64px;
+  color: black;
+  background-color: #eeee88;
+  cursor: default;
+  transition: transform 0.18s ease-out, background-color 0.18s ease-out;
+  transform: scale(1.05);
+}
+
+.card--success {
+  font-size: 64px;
+  color: black;
+  background-color: #77ee77;
+  transform: scale(1);
+}
+
+.cards-wrapper {
+  display: grid;
+  grid-template-columns: repeat(4, 100px);
+  grid-template-rows: repeat(4, 100px);
+  gap: 24px;
+  margin-bottom: 20px;
+  padding-right: 24px;
+}
+
+
+.button {
+  font-size: 26px;
+  font-weight: 600;
+  padding: 12px;
+  margin-bottom: 15px;
+  border-radius: 10px;
+  border-width: 3px;
+  border-color: #999;
+  margin-top: 20px;
+  background-color: #eee;
+  transition: transform 0.6s ease, background-color 0.4s ease, box-shadow 0.25s ease;
+  cursor: pointer;
+}
+
+.button:hover {
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+  transform: scale(1.03);
+}
+
+.button:active {
+  background-color: #afafaf;
+  transform: scale(1);
+}
+
+.result-container {
+  display: flex;
+  flex-direction: column;
+  width: 468px;
+  /* height: 160px; */
+}
+
+.timer {
+  font-size: 22px;
+  font-weight: bold;
+  color: #aaa;
+  margin-bottom: 10px;
+}
+
+.timer-active {
+  color: red;
+}
+
+.result {
+  font-size: 24px;
+  font-weight: bold;
+  color: red;
+  margin-bottom: 10px;
+}
+
+.result-win {
+  color: green;
+}
+
+.level-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.level-label {
+  font-size: 24px;
+  font-weight: 600;
+  margin-right: 10px;
+}
+
+.select-wrapper {
+  position: relative;
+  width: 200px;
+}
+
+.select-wrapper select {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+
+  width: 100%;
+  padding: 10px 42px 10px 14px;
+
+  font-size: 22px;
+  font-weight: 600;
+
+  border-radius: 10px;
+  border: 3px solid #999;
+
+  background-color: #eee;
+  color: #333;
+
+  cursor: pointer;
+  transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.select-wrapper select option {
+  font-size: 18px;
+
+}
+
+@media (max-width: 555px) {
+
+  /* ===== Общий контейнер страницы ===== */
+  .container {
+    padding: 14px;
+  }
+
+  h1 {
+    font-size: 26px;
+    text-align: center;
+    margin-bottom: 14px;
+  }
+
+  /* ===== Корневой контейнер игры (важно центрировать именно игру) ===== */
+  .game {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  /* ===== Выбор сложности: аккуратный вертикальный блок ===== */
+  .level-container {
+    width: 100%;
+    max-width: 340px;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+    margin: 0 auto 14px;
+  }
+
+  .level-label {
+    font-size: 16px;
+    margin: 0;
+  }
+
+  /* Если у тебя есть select-wrapper — он растягивается */
+  .select-wrapper {
+    width: 100%;
+  }
+
+  /* Фоллбек, если select-wrapper нет */
+  #level,
+  select {
+    width: 100%;
+  }
+
+  select {
+    font-size: 16px;
+    padding: 10px 42px 10px 12px;
+    border-radius: 10px;
+  }
+
+  /* ===== Таймер ===== */
+  .timer {
+    width: 100%;
+    max-width: 340px;
+    text-align: center;
+    font-size: 16px;
+    margin: 6px auto 14px;
+  }
+
+  /* ===== Игровое поле: жёстко убираем десктоп-ограничения ===== */
+  .cards-wrapper {
+    /* перебиваем десктопные фиксированные 100px */
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: none;
+
+    /* убираем десктопный сдвиг */
+    padding-right: 0;
+
+    /* контролируем ширину поля, чтобы оно всегда было по центру */
+    width: 100%;
+    max-width: 312px;
+    /* 4 карточки + gap; выглядит ровно на 360px экране */
+
+    gap: 10px;
+    margin: 0 auto 14px;
+    justify-content: center;
+  }
+
+  /* ===== Карточки: нормальное центрирование содержимого ===== */
+  .card {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    height: auto;
+
+    /* вместо padding-top */
+    padding-top: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 22px;
+    border-radius: 10px;
+  }
+
+  .card--open,
+  .card--success {
+    font-size: 22px;
+  }
+
+  /* ===== Результаты ===== */
+  .result {
+    width: 100%;
+    max-width: 340px;
+    text-align: center;
+    font-size: 18px;
+    margin: 0 auto 10px;
+  }
+
+  /* ===== Кнопка рестарта ===== */
+  .button {
+    width: 100%;
+    max-width: 340px;
+    margin: 12px auto 0;
+    font-size: 18px;
+  }
+}
